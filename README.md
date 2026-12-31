@@ -35,3 +35,7 @@ Requires JDK 17 and `kotlinc` (Kotlin 2.1+ targeting LazyLib 3.0.0's Kotlin 2.1 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File build.ps1 -Clean
 ```
+
+## License
+
+Dedicated to the public domain under [CC0 1.0 Universal](LICENSE). Use, modify, or redistribute freely.

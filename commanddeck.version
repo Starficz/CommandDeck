@@ -1,0 +1,11 @@
+{
+    "directDownloadURL": "https://github.com/Starficz/CommandDeck/releases/latest/download/CommandDeck.zip",
+    "changelogURL": "https://raw.githubusercontent.com/Starficz/CommandDeck/main/CHANGELOG.md",
+    "masterVersionFile": "https://raw.githubusercontent.com/Starficz/CommandDeck/main/commanddeck.version",
+    "modName": "Command Deck",
+    "modVersion": {
+        "major": "0",
+        "minor": "1",
+        "patch": "0"
+    }
+}
