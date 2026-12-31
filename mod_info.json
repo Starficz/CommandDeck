@@ -18,7 +18,8 @@
         },
         {
             "id": "staruilib",
-            "name": "StarUILib"
+            "name": "StarUILib",
+            "version": "1.0.0-alpha.5"
         },
         {
             "id": "patchlib",

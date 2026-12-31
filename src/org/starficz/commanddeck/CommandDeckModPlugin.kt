@@ -25,12 +25,29 @@ import org.starficz.starui.StarUIManager
  */
 class CommandDeckModPlugin : BaseModPlugin() {
     override fun onApplicationLoad() {
+        requireMinimumStarUILib()
         CommandDeckDebugDialogs.isEnabled = false
         registerHooks()
         StarUIManager.registerPlugin(CommandDeckUIPlugin)
         Global.getLogger(CommandDeckModPlugin::class.java).info(
             "Command Deck registered StarUI plugin (hotkey: ${CommandDeckController.HOTKEY_LABEL})"
         )
+    }
+
+    private fun requireMinimumStarUILib() {
+        try {
+            // SkillTooltip is a public StarUILib API introduced in 1.0.0-alpha.5.
+            Class.forName(
+                "org.starficz.starui.components.SkillTooltip",
+                false,
+                CommandDeckModPlugin::class.java.classLoader
+            )
+        } catch (_: ClassNotFoundException) {
+            val found = Global.getSettings()?.modManager?.getModSpec("staruilib")?.version ?: "unknown"
+            throw RuntimeException(
+                "Command Deck requires StarUILib 1.0.0-alpha.5 or newer (found $found). Please update StarUILib."
+            )
+        }
     }
 
     override fun onGameLoad(newGame: Boolean) {
