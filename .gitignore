@@ -1,0 +1,26 @@
+# Build artifacts
+build/
+out/
+*.class
+*.tmp
+*.log
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Gradle (if added later)
+.gradle/
+
+# OS and crash dumps
+hs_err_pid*
+Thumbs.db
+.DS_Store
+
+# Release archives
+release/
+*.zip
+
+# Internal design and audit working notes
+docs/

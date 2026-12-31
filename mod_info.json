@@ -1,0 +1,28 @@
+{
+    "id": "command_deck",
+    "name": "Command Deck",
+    "author": "Starficz",
+    "utility": "true",
+    "version": "0.1.0",
+    "description": "In-game StarUI campaign command console replacing Console Commands campaign functionality. Press Ctrl+Shift+C in campaign to open.",
+    "gameVersion": "0.98.5a-RC10",
+    "jars": [
+        "jars/CommandDeck.jar"
+    ],
+    "modPlugin": "org.starficz.commanddeck.CommandDeckModPlugin",
+    "dependencies": [
+        {
+            "id": "lw_lazylib",
+            "name": "LazyLib",
+            "version": { "major": "3", "minor": "0", "patch": "0" }
+        },
+        {
+            "id": "staruilib",
+            "name": "StarUILib"
+        },
+        {
+            "id": "patchlib",
+            "name": "! PatchLib !"
+        }
+    ]
+}

@@ -1,0 +1,7 @@
+id,trigger,conditions,script,text,options,notes
+cmdDeckDebugOpen,OpenInteractionDialog,"CommandDeckDebugDialogs score:9999998","CommandDeckDebugDialogs show","[Debug: Dialog opened]",,
+cmdDeckDebugOpenComms,OpenCommLink,"CommandDeckDebugDialogs score:9999998","CommandDeckDebugDialogs show","[Debug: Opened comms]",,
+cmdDeckDebugFleetEncounter,BeginFleetEncounter,"CommandDeckDebugDialogs score:9999998","CommandDeckDebugDialogs show","[Debug: Fleet encounter]",,
+cmdDeckDebugSelected,DialogOptionSelected,"CommandDeckDebugDialogs score:9999998","CommandDeckDebugDialogs show","[Debug: Option selected: $option]",,
+cmdDeckDebugNGCOpen,BeginNewGameCreation,"CommandDeckDebugDialogs score:9999998","CommandDeckDebugDialogs show","[Debug: New Game Creation opened]",,
+cmdDeckDebugNGCSelected,NewGameOptionSelected,"CommandDeckDebugDialogs score:9999998","CommandDeckDebugDialogs show","[Debug: NGC option selected: $option]",,
