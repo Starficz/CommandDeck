@@ -4,7 +4,7 @@
     "author": "Starficz",
     "utility": "true",
     "version": "0.1.0",
-    "description": "In-game StarUI campaign command console replacing Console Commands campaign functionality. Press Ctrl+Shift+C in campaign to open.",
+    "description": "In-game campaign editor and sandbox menu for managing your fleet, cargo, officers, colonies, diplomacy, and sector game state. Ctrl+Shift+C by default to open.",
     "gameVersion": "0.98.5a-RC10",
     "jars": [
         "jars/CommandDeck.jar"
@@ -20,10 +20,6 @@
             "id": "staruilib",
             "name": "StarUILib",
             "version": "1.0.0-alpha.5"
-        },
-        {
-            "id": "patchlib",
-            "name": "! PatchLib !"
         }
     ]
 }

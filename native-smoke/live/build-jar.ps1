@@ -128,6 +128,7 @@ function Find-ModFolder([string]$ModId, [bool]$Required = $true) {
 
 $LazyLibDir = Find-ModFolder 'lw_lazylib' $true
 $StarUIDir = Find-ModFolder 'staruilib' $true
+$LunaLibDir = Find-ModFolder 'lunalib' $true
 $PatchLibDir = Find-ModFolder 'patchlib' $true
 $ConsoleDir = Find-ModFolder 'lw_console' $false
 
@@ -142,7 +143,7 @@ $ApiJars = @(
     (Join-Path $LazyLibDir 'jars\LazyLib-Kotlin.jar'),
     (Join-Path $LazyLibDir 'jars\internal\Kotlin-Runtime.jar'),
     (Join-Path $StarUIDir 'jars\StarUILib.jar'),
-    (Join-Path $PatchLibDir 'jars\PatchLibAPI.jar')
+    (Join-Path $LunaLibDir 'jars\LunaLib.jar')
 )
 foreach ($jarPath in $ApiJars) {
     if (-not (Test-Path -LiteralPath $jarPath)) { Fail "Missing compile jar: $jarPath" }
@@ -150,7 +151,8 @@ foreach ($jarPath in $ApiJars) {
 
 $TestExtraJars = @(
     (Join-Path $CoreDir 'starfarer_obf.jar'),
-    (Join-Path $CoreDir 'fs.common_obf.jar')
+    (Join-Path $CoreDir 'fs.common_obf.jar'),
+    (Join-Path $PatchLibDir 'jars\PatchLibAPI.jar')
 )
 if ($ConsoleDir) {
     $consoleJar = Join-Path $ConsoleDir 'jars\lw_Console.jar'

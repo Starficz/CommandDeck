@@ -15,27 +15,80 @@ import org.starficz.starui.window.showLayer
  * Never store references to this object or any StarUILayer inside SectorAPI / save data.
  */
 object CommandDeckController {
-    const val HOTKEY_LABEL: String = "Ctrl+Shift+C"
     private const val HOTKEY_DEBOUNCE_NS: Long = 220_000_000L
+
+    @Volatile
+    private var hotkeyCode: Int = Keyboard.KEY_C
+
+    @Volatile
+    private var hotkeyRequireCtrl: Boolean = true
+
+    @Volatile
+    private var hotkeyRequireShift: Boolean = true
+
+    @Volatile
+    private var hotkeyRequireAlt: Boolean = false
+
+    @Volatile
+    var HOTKEY_LABEL: String = formatHotkeyLabel(Keyboard.KEY_C, true, true, false)
+        private set
 
     private var activeLayer: StarUILayer? = null
     private var lastToggleNanos: Long = 0L
+
+    fun configureHotkey(
+        keyCode: Int,
+        requireCtrl: Boolean,
+        requireShift: Boolean,
+        requireAlt: Boolean
+    ) {
+        hotkeyCode = keyCode
+        hotkeyRequireCtrl = requireCtrl
+        hotkeyRequireShift = requireShift
+        hotkeyRequireAlt = requireAlt
+        HOTKEY_LABEL = formatHotkeyLabel(keyCode, requireCtrl, requireShift, requireAlt)
+    }
+
+    fun hasActiveModifier(): Boolean = hotkeyRequireCtrl || hotkeyRequireShift || hotkeyRequireAlt
+
+    private fun formatHotkeyLabel(
+        keyCode: Int,
+        requireCtrl: Boolean,
+        requireShift: Boolean,
+        requireAlt: Boolean
+    ): String {
+        if (keyCode == Keyboard.KEY_NONE) return "Unbound"
+        val keyName = Keyboard.getKeyName(keyCode)?.takeIf { it.isNotBlank() } ?: "Key$keyCode"
+        val parts = ArrayList<String>(4)
+        if (requireCtrl) parts.add("Ctrl")
+        if (requireShift) parts.add("Shift")
+        if (requireAlt) parts.add("Alt")
+        parts.add(keyName)
+        return parts.joinToString("+")
+    }
 
     fun isOpen(): Boolean = activeLayer?.isOpen == true
 
     fun isToggleHotkey(event: InputEventAPI): Boolean {
         if (event.isConsumed || event.isRepeat) return false
-        return event.eventValue == Keyboard.KEY_C &&
-            event.isCtrlDown &&
-            event.isShiftDown &&
-            !event.isAltDown
+        val code = hotkeyCode
+        if (code == Keyboard.KEY_NONE) return false
+        return event.eventValue == code &&
+            event.isCtrlDown == hotkeyRequireCtrl &&
+            event.isShiftDown == hotkeyRequireShift &&
+            event.isAltDown == hotkeyRequireAlt
     }
 
     fun isToggleHotkeyHeldRaw(): Boolean {
+        val code = hotkeyCode
+        if (code == Keyboard.KEY_NONE) return false
         val ctrl = Keyboard.isKeyDown(Keyboard.KEY_LCONTROL) || Keyboard.isKeyDown(Keyboard.KEY_RCONTROL)
         val shift = Keyboard.isKeyDown(Keyboard.KEY_LSHIFT) || Keyboard.isKeyDown(Keyboard.KEY_RSHIFT)
         val alt = Keyboard.isKeyDown(Keyboard.KEY_LMENU) || Keyboard.isKeyDown(Keyboard.KEY_RMENU)
-        return ctrl && shift && !alt && Keyboard.isKeyDown(Keyboard.KEY_C)
+        return ctrl == hotkeyRequireCtrl &&
+            shift == hotkeyRequireShift &&
+            alt == hotkeyRequireAlt &&
+            Keyboard.isKeyDown(code)
     }
 
     fun canTriggerDebouncedToggle(): Boolean {

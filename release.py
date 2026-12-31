@@ -5,7 +5,7 @@ releases/latest/download/CommandDeck.zip, so every release uploads an asset of t
 
     python release.py
 
-Included: mod_info.json, commanddeck.version, LICENSE, README.md, CHANGELOG.md, data/, jars/, src/.
+Included: mod_info.json, commanddeck.version, icon.ico, LICENSE, README.md, CHANGELOG.md, data/, graphics/, jars/, src/.
 Excluded: build/, docs/, native-smoke/, .github/, .idea/, build.ps1, release.py, .gitignore.
 
 Stops if a source file is newer than jars/CommandDeck.jar (rebuild with build.ps1 first) or if
@@ -19,8 +19,8 @@ import zipfile
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 MOD_FOLDER = "CommandDeck"
-FILES = ["mod_info.json", "commanddeck.version", "LICENSE", "README.md", "CHANGELOG.md"]
-FOLDERS = ["data", "jars", "src"]
+FILES = ["mod_info.json", "commanddeck.version", "icon.ico", "LICENSE", "README.md", "CHANGELOG.md"]
+FOLDERS = ["data", "graphics", "jars", "src"]
 SKIP_DIRS = {"__pycache__", ".idea"}
 SKIP_SUFFIXES = (".tmp", ".pyc", ".iml")
 JAR = os.path.join(ROOT, "jars", "CommandDeck.jar")

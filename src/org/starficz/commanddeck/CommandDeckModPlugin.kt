@@ -27,6 +27,9 @@ class CommandDeckModPlugin : BaseModPlugin() {
     override fun onApplicationLoad() {
         requireMinimumStarUILib()
         CommandDeckDebugDialogs.isEnabled = false
+        if (Global.getSettings().modManager.isModEnabled("lunalib")) {
+            LunaSettingsBridge.init()
+        }
         registerHooks()
         StarUIManager.registerPlugin(CommandDeckUIPlugin)
         Global.getLogger(CommandDeckModPlugin::class.java).info(
@@ -51,6 +54,9 @@ class CommandDeckModPlugin : BaseModPlugin() {
     }
 
     override fun onGameLoad(newGame: Boolean) {
+        if (Global.getSettings().modManager.isModEnabled("lunalib")) {
+            LunaSettingsBridge.init()
+        }
         CommandDeckController.resetForGameLoad()
         CommandDeckHooks.onGameLoadRestore?.invoke()
     }

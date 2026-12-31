@@ -91,7 +91,7 @@ function Find-ModFolder([string]$ModId) {
 
 $LazyLibDir = Find-ModFolder 'lw_lazylib'
 $StarUIDir = Find-ModFolder 'staruilib'
-$PatchLibDir = Find-ModFolder 'patchlib'
+$LunaLibDir = Find-ModFolder 'lunalib'
 
 $ClasspathJars = @(
     (Join-Path $CoreDir 'starfarer.api.jar'),
@@ -104,7 +104,7 @@ $ClasspathJars = @(
     (Join-Path $LazyLibDir 'jars\LazyLib-Kotlin.jar'),
     (Join-Path $LazyLibDir 'jars\internal\Kotlin-Runtime.jar'),
     (Join-Path $StarUIDir 'jars\StarUILib.jar'),
-    (Join-Path $PatchLibDir 'jars\PatchLibAPI.jar')
+    (Join-Path $LunaLibDir 'jars\LunaLib.jar')
 )
 
 foreach ($jarPath in $ClasspathJars) {

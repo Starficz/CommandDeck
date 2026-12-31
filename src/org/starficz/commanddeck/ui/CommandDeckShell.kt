@@ -199,7 +199,9 @@ fun CustomPanelAPI.CommandDeckShell(layer: StarUILayer) {
                     CommandDeckState.pendingPortraitPicker.peek() != null
                 ) return@onKeyDown
 
-                if (CommandDeckController.isToggleHotkey(event)) {
+                if (CommandDeckController.isToggleHotkey(event) &&
+                    (CommandDeckController.hasActiveModifier() || !hasFocusedTextField(layer))
+                ) {
                     event.consume()
                     CommandDeckController.close()
                     return@onKeyDown

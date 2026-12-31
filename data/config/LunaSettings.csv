@@ -1,0 +1,6 @@
+fieldID,fieldName,fieldType,defaultValue,secondaryValue,fieldDescription,minValue,maxValue,tab
+command_deck_keybindsHeader,Keybinds,Header,Keybinds,,,,,
+command_deck_openKeybind,Toggle Command Deck Keybind,Keycode,46,,"Key used to open or close Command Deck in campaign (default: C). Press Escape while rebinding to unbind.",,,
+command_deck_holdCtrl,Require Ctrl,Boolean,true,,"If enabled, Ctrl must be held along with the keybind to toggle Command Deck.",,,
+command_deck_holdShift,Require Shift,Boolean,true,,"If enabled, Shift must be held along with the keybind to toggle Command Deck.",,,
+command_deck_holdAlt,Require Alt,Boolean,false,,"If enabled, Alt must be held along with the keybind to toggle Command Deck.",,,

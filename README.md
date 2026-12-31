@@ -1,8 +1,8 @@
 # Command Deck
 
-An in-game campaign sandbox and cheat workstation for **Starsector 0.98.5a**, built with [StarUILib](https://github.com/Starficz/StarUILib) using vanilla Starsector UI components and tooltips.
+An in-game campaign editor and sandbox menu for **Starsector 0.98.5a** for managing your fleet, cargo, officers, colonies, diplomacy, and sector game state.
 
-Press **`Ctrl + Shift + C`** in the campaign (including while docked or in an interaction dialog) to open or close Command Deck. Press **`Esc`** to close, **`1`-`8`** to switch tabs, and **`Ctrl + F`** to focus the active tab's search bar.
+Press **`Ctrl + Shift + C`** in the campaign (including while docked or in an interaction dialog) to open or close Command Deck (rebindable via optional [LunaLib](https://fractalsoftworks.com/forum/index.php?topic=25658.0) settings). Press **`Esc`** to close, **`1`-`8`** to switch tabs, and **`Ctrl + F`** to focus the active tab's search bar.
 
 ## Features
 
@@ -21,8 +21,8 @@ Press **`Ctrl + Shift + C`** in the campaign (including while docked or in an in
 Built for **Starsector 0.98.5a-RC10**:
 
 - [LazyLib](https://fractalsoftworks.com/forum/index.php?topic=5444.0) 3.0.0+
-- [PatchLib](https://fractalsoftworks.com/forum/index.php?topic=35433.0)
 - [StarUILib](https://github.com/Starficz/StarUILib) 1.0.0-alpha.5+
+- [LunaLib](https://fractalsoftworks.com/forum/index.php?topic=25658.0) *(optional, for in-game hotkey rebinding)*
 
 ## Save Safety
 
